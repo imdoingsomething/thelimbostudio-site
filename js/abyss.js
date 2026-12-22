@@ -11,7 +11,7 @@ const FOV = 50;
 
 const C = {
   crust: 0x11111b, text: 0xcdd6f4, grey: 0xa6adc8, mauve: 0xcba6f7, blue: 0x89b4fa,
-  sky: 0x89dceb, teal: 0x94e2d5, green: 0xa6e3a1, peach: 0xfab387, pink: 0xf5c2e7,
+  sky: 0x89dceb, teal: 0x94e2d5, green: 0xa6e3a1, peach: 0xfab387, pink: 0xf5c2e7, yellow: 0xf9e2af,
 };
 
 const canvas = document.getElementById('abyss');
@@ -58,7 +58,7 @@ function start() {
     return m;
   };
 
-  // ---------- the seven objects ----------
+  // ---------- the eight objects ----------
   const builders = {
     // two opposed slabs: a claim and its counter-position
     stance(g) {
@@ -111,6 +111,25 @@ function start() {
         g.add(p);
       }
       return (t) => { g.rotation.y = Math.sin(t * 0.35) * 0.55; g.rotation.x = -0.1; };
+    },
+    // lines of writing rising to a horizon and dissolving there
+    driftwrite(g) {
+      const rows = [1.25, 0.95, 1.15, 0.7, 1.05, 0.85].map((w) => {
+        const m = new THREE.MeshBasicMaterial({ color: C.yellow, transparent: true, depthWrite: false });
+        const row = mesh(new THREE.BoxGeometry(w, 0.09, 0.06), m);
+        row.userData.x = (w - 1.3) / 2; // ragged right
+        g.add(row);
+        return row;
+      });
+      g.add(mesh(new THREE.BoxGeometry(1.7, 0.02, 0.02), new THREE.MeshBasicMaterial({ color: C.text }), 0, 0.82, 0));
+      return (t) => {
+        g.rotation.y = Math.sin(t * 0.3) * 0.5;
+        rows.forEach((row, i) => {
+          const k = ((t * 0.09 + i / rows.length) % 1 + 1) % 1;
+          row.position.set(row.userData.x, -0.8 + k * 1.6, 0);
+          row.material.opacity = Math.min(1, k * 8, (1 - k) * 2.5);
+        });
+      };
     },
     // a core with a few things in orbit
     about(g) {
@@ -265,9 +284,9 @@ function start() {
   // ---------- layout ----------
   let portrait = false;
   // every object floats in front of the logo, so flying to one never passes through it
-  const LAND_Z = [1, 2.5, 3.5, 1.5, 3, 0.8, 2];
-  const LAND_A = [90, 40, 140, -10, 190, -60, 240]; // a 300° arc, open at the bottom for the tagline
-  const PORT = [[-0.48, 0.74], [0.48, 0.62], [-0.48, 0.44], [0.48, 0.33], [-0.5, -0.32], [0.5, -0.37], [-0.04, -0.56]];
+  const LAND_Z = [1, 2.5, 3.5, 1.5, 3, 0.8, 2, 1.2];
+  const LAND_A = [112, 68, 153, 22, -20, 200, -62, 242]; // a 300° arc, open at the bottom for the tagline
+  const PORT = [[-0.48, 0.76], [0.48, 0.66], [-0.48, 0.5], [0.48, 0.38], [-0.5, -0.31], [0.5, -0.33], [-0.48, -0.56], [0.48, -0.58]];
   let camZ = CAM_Z;
   function layout() {
     const w = innerWidth, h = innerHeight;

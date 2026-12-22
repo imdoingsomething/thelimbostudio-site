@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://thelimbostudio.com/assets/logo.png"/>
 <link rel="canonical" href="https://thelimbostudio.com/"/>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"The Limbo Studio","url":"https://thelimbostudio.com/","logo":"https://thelimbostudio.com/assets/logo.png","description":"Independent technical exploration. Building things that are useful.","email":"contact@thelimbostudio.com","address":{"@type":"PostalAddress","addressLocality":"Minneapolis","addressRegion":"MN","addressCountry":"US"},"sameAs":["https://github.com/imdoingsomething","https://formwell.thelimbostudio.com","https://stanceapp.org"]}
+{"@context":"https://schema.org","@type":"Organization","name":"The Limbo Studio","url":"https://thelimbostudio.com/","logo":"https://thelimbostudio.com/assets/logo.png","description":"Independent technical exploration. Building things that are useful.","email":"contact@thelimbostudio.com","address":{"@type":"PostalAddress","addressLocality":"Minneapolis","addressRegion":"MN","addressCountry":"US"},"sameAs":["https://github.com/imdoingsomething","https://formwell.thelimbostudio.com","https://github.com/imdoingsomething/Driftwrite","https://stanceapp.org"]}
 </script>
 <link rel="icon" type="image/png" href="assets/logo.png"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
@@ -30,7 +30,7 @@
   --crust:#11111b;--mantle:#181825;--base:#1e1e2e;--surface:#313244;
   --overlay:#6c7086;--subtext:#a6adc8;--text:#cdd6f4;
   --mauve:#cba6f7;--blue:#89b4fa;--sky:#89dceb;--teal:#94e2d5;
-  --green:#a6e3a1;--peach:#fab387;--pink:#f5c2e7;
+  --green:#a6e3a1;--peach:#fab387;--pink:#f5c2e7;--yellow:#f9e2af;
 }
 *{box-sizing:border-box}
 html{background:var(--crust)}
@@ -155,6 +155,7 @@ main{max-width:1040px;margin:0 auto;padding:0 16px 80px;display:grid;gap:16px;gr
   <a href="#discipline" style="--c:var(--peach)">discipline<i>in build</i></a>
   <a href="#greyduck" style="--c:var(--sky)">grey duck<i>not public</i></a>
   <a href="#formwell" style="--c:var(--green)">formwell<i>live</i></a>
+  <a href="#driftwrite" style="--c:var(--yellow)">driftwrite<i>open source</i></a>
   <a href="#about" style="--c:var(--blue)">about<i>who we are</i></a>
   <a href="#contact" style="--c:var(--pink)">contact<i>reach out</i></a>
   <a href="#jobscout" style="--c:var(--teal)">jobscout<i>job finder</i></a>
@@ -197,6 +198,16 @@ main{max-width:1040px;margin:0 auto;padding:0 16px 80px;display:grid;gap:16px;gr
       <dt>stack</dt><dd>electron · react · typescript · vite · one-time license · offline-first · mac + windows</dd>
     </dl>
     <a class="go" href="https://formwell.thelimbostudio.com" target="_blank" rel="noopener">formwell.thelimbostudio.com →</a>
+  </section>
+
+  <section class="entry" id="driftwrite" tabindex="-1" style="--accent:var(--yellow)">
+    <h2>driftwrite</h2>
+    <p class="status">open source</p>
+    <p>a distraction-free writing app for journaling and first drafts. text flows forward one line at a time and dissolves as it crosses the horizon, so there is nothing to re-read or edit while you write. everything saves continuously to plain markdown, text or word files.</p>
+    <dl>
+      <dt>stack</dt><dd>python · gtk4 · built for omarchy (hyprland / wayland) · apache-2.0</dd>
+    </dl>
+    <a class="go" href="driftwrite/">try and download driftwrite →</a>
   </section>
 
   <section class="entry" id="about" tabindex="-1" style="--accent:var(--blue)">
